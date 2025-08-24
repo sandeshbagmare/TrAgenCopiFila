@@ -170,6 +170,12 @@ class StartupChecker:
                             "passed": True,
                             "message": "Network connectivity OK"
                         }
+                    elif response.status == 429:
+                        # Rate limited but connection works
+                        return {
+                            "passed": True,
+                            "message": "Network connectivity OK (rate limited but functional)"
+                        }
                     else:
                         return {
                             "passed": False,

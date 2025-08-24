@@ -6,3 +6,4 @@
 2025-08-24 12:18:18 | root | INFO | Log level: INFO
 2025-08-24 12:18:18 | root | INFO | Log directory: C:\Users\sande\Desktop\My-projects\TR2\ai_trading_system\logs
 2025-08-24 12:18:18 | __main__ | INFO | Configuration loaded successfully
+2025-08-24 12:18:20 | __main__ | ERROR | Startup checks failed. Please check configuration.
