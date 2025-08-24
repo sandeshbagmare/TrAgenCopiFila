@@ -129,7 +129,7 @@ class SystemManager:
             self.component_status["risk_manager"] = True
             
             # Execution engine
-            if self.config.TRADING_MODE == "hybrid":
+            if self.config.ACTIVE_TRADING_MODE == "hybrid":
                 # Use hybrid trading manager for simultaneous paper + live trading
                 self.hybrid_trading_manager = HybridTradingManager(
                     self.config,
@@ -365,7 +365,7 @@ class SystemManager:
             "startup_time": self.startup_time.isoformat() if self.startup_time else None,
             "component_status": self.component_status,
             "config": {
-                "trading_mode": self.config.TRADING_MODE,
+                "trading_mode": self.config.ACTIVE_TRADING_MODE,
                 "auto_train": self.config.AUTO_TRAIN_ON_STARTUP,
                 "has_upstox": self.config.has_upstox_keys(),
                 "has_ai": self.config.has_ai_keys()

@@ -122,11 +122,25 @@ class AutomatedTrainer:
             self.logger.error(f"❌ Automated training failed: {e}", exc_info=True)
             return False
     
+    def _get_trading_universe(self) -> List[str]:
+        """Get the trading universe based on the active trading mode."""
+        if self.config.ACTIVE_TRADING_MODE == "stocks":
+            return self.config.TRADING_UNIVERSE_STOCKS
+        elif self.config.ACTIVE_TRADING_MODE == "futures":
+            return self.config.TRADING_UNIVERSE_FUTURES
+        elif self.config.ACTIVE_TRADING_MODE == "options":
+            return self.config.TRADING_UNIVERSE_OPTIONS
+        else:
+            return []
+
     async def _download_historical_data(self) -> bool:
         """Download historical data for training."""
         try:
-            symbols = self.config.TRADING_UNIVERSE[:20]  # Start with top 20 for speed
-            
+            symbols = self._get_trading_universe()[:20]  # Start with top 20 for speed
+            if not symbols:
+                self.logger.warning(f"No trading universe defined for mode: {self.config.ACTIVE_TRADING_MODE}")
+                return False
+
             # Download 2 years of data
             end_date = datetime.now()
             start_date = end_date - timedelta(days=730)  # 2 years

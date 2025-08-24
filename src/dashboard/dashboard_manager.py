@@ -74,7 +74,7 @@ with col1:
     st.metric("System Status", "Running", "✅")
 
 with col2:
-    st.metric("Trading Mode", "Paper", "📄")
+    st.metric("Trading Mode", st.session_state.get('active_trading_mode', 'stocks').capitalize(), "📄")
 
 with col3:
     st.metric("Uptime", "00:05:23", "⏱️")
@@ -117,6 +117,14 @@ chart_data = pd.DataFrame(
 )
 fig = go.Figure(data=go.Scatter(x=chart_data["time"], y=chart_data["price"], mode='lines'))
 st.plotly_chart(fig, use_container_width=True)
+
+st.header("⚙️ System Configuration")
+active_trading_mode = st.selectbox(
+    "Active Trading Mode",
+    options=["stocks", "futures", "options", "intraday"],
+    index=0,
+    key='active_trading_mode'
+)
 
 st.header("💡 Trading Strategies")
 st.write("**Momentum Strategy:** Buys assets that have shown an upward trend in price over a recent period.")

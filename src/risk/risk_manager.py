@@ -103,6 +103,29 @@ class RiskManager:
             self.logger.error(f"Risk Manager initialization failed: {e}")
             raise
     
+    async def _check_intraday_rules(self, trade: TradeProposal) -> Dict[str, Any]:
+        """Check intraday trading rules."""
+        try:
+            if self.config.ACTIVE_TRADING_MODE == "intraday":
+                now = datetime.now().time()
+                square_off_time = datetime.strptime(self.config.INTRADAY_SQUARE_OFF_TIME, "%H:%M").time()
+
+                if now >= square_off_time:
+                    return {
+                        "passed": False,
+                        "rules": ["INTRADAY_SQUARE_OFF"],
+                        "risk_score": 1.0,
+                        "comments": [f"Intraday square-off time has passed"]
+                    }
+            return {"passed": True, "rules": [], "risk_score": 0.0, "comments": []}
+        except Exception as e:
+            return {
+                "passed": False,
+                "rules": ["INTRADAY_RULE_ERROR"],
+                "risk_score": 1.0,
+                "comments": [f"Intraday rule check error: {e}"]
+            }
+
     async def evaluate_trade(self, trade_proposal: TradeProposal) -> RiskAssessment:
         """
         CRITICAL METHOD: Evaluate trade proposal with VETO power.
@@ -139,7 +162,14 @@ class RiskManager:
             risk_scores = []
             comments = []
             
-            # Rule 1: Position sizing check
+            # Rule 1: Intraday rules check
+            intraday_result = await self._check_intraday_rules(trade_proposal)
+            if not intraday_result["passed"]:
+                violated_rules.extend(intraday_result["rules"])
+            risk_scores.append(intraday_result["risk_score"])
+            comments.extend(intraday_result["comments"])
+
+            # Rule 2: Position sizing check
             position_result = await self._check_position_sizing(trade_proposal)
             if not position_result["passed"]:
                 violated_rules.extend(position_result["rules"])

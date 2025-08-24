@@ -327,10 +327,25 @@ class DataAgent:
         except Exception as e:
             self.logger.error(f"Cache update failed: {e}")
     
+    def _get_trading_universe(self) -> List[str]:
+        """Get the trading universe based on the active trading mode."""
+        if self.config.ACTIVE_TRADING_MODE == "stocks":
+            return self.config.TRADING_UNIVERSE_STOCKS
+        elif self.config.ACTIVE_TRADING_MODE == "futures":
+            return self.config.TRADING_UNIVERSE_FUTURES
+        elif self.config.ACTIVE_TRADING_MODE == "options":
+            return self.config.TRADING_UNIVERSE_OPTIONS
+        else:
+            return []
+
     async def update_market_data(self):
         """Update market data for all trading universe symbols."""
         try:
-            symbols = self.config.TRADING_UNIVERSE
+            symbols = self._get_trading_universe()
+            if not symbols:
+                self.logger.warning(f"No trading universe defined for mode: {self.config.ACTIVE_TRADING_MODE}")
+                return
+
             data = await self.get_real_time_data(symbols)
             
             if data:

@@ -30,6 +30,13 @@ def setup_logging(log_level: str = "INFO", log_dir: str = "logs"):
     console_handler = logging.StreamHandler(sys.stdout)
     console_handler.setLevel(logging.INFO)
     
+    # Set encoding for Windows compatibility
+    if hasattr(console_handler.stream, 'reconfigure'):
+        try:
+            console_handler.stream.reconfigure(encoding='utf-8')
+        except:
+            pass
+    
     # File handler for all logs
     today = datetime.now().strftime("%Y%m%d")
     file_handler = logging.handlers.RotatingFileHandler(
@@ -80,6 +87,6 @@ def setup_logging(log_level: str = "INFO", log_dir: str = "logs"):
         logging.getLogger(logger_name).setLevel(level)
     
     # Log startup message
-    logging.info("🤖 AI Trading System - Logging initialized")
+    logging.info("AI Trading System - Logging initialized")
     logging.info(f"Log level: {log_level}")
     logging.info(f"Log directory: {log_path.absolute()}")

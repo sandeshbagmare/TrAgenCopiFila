@@ -8,7 +8,7 @@ All system parameters are defined here.
 
 import os
 from typing import Dict, List
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from dotenv import load_dotenv
 
 # Load environment variables
@@ -33,9 +33,14 @@ class TradingConfig:
     REDIS_URL: str = os.getenv("REDIS_URL", "redis://localhost:6379")
     
     # Trading Configuration
-    TRADING_MODE: str = os.getenv("TRADING_MODE", "paper")  # paper or live
+    TRADING_MODES: List[str] = field(default_factory=lambda: ["intraday", "futures", "options", "stocks"])
+    ACTIVE_TRADING_MODE: str = os.getenv("ACTIVE_TRADING_MODE", "stocks")
     AUTO_START_TRADING: bool = os.getenv("AUTO_START_TRADING", "false").lower() == "true"
     LOG_LEVEL: str = os.getenv("LOG_LEVEL", "INFO")
+
+    # Intraday Trading Parameters
+    INTRADAY_LEVERAGE: int = int(os.getenv("INTRADAY_LEVERAGE", "5"))
+    INTRADAY_SQUARE_OFF_TIME: str = os.getenv("INTRADAY_SQUARE_OFF_TIME", "15:15")
     
     # Risk Management (MANDATORY)
     MAX_RISK_PER_TRADE: float = float(os.getenv("MAX_RISK_PER_TRADE", "0.005"))  # 0.5%
@@ -69,8 +74,8 @@ class TradingConfig:
     FINNHUB_ENABLED: bool = bool(os.getenv("FINNHUB_API_KEY"))  # Optional
     ALPHA_VANTAGE_ENABLED: bool = bool(os.getenv("ALPHA_VANTAGE_API_KEY"))  # Optional
     
-    # Indian Stock Universe (Top 100 stocks)
-    TRADING_UNIVERSE: List[str] = [
+    # Trading Universe (Configurable)
+    TRADING_UNIVERSE_STOCKS: List[str] = field(default_factory=lambda: [
         "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "INFY.NS", "HINDUNILVR.NS",
         "HDFC.NS", "ICICIBANK.NS", "KOTAKBANK.NS", "BHARTIARTL.NS", "ITC.NS",
         "SBIN.NS", "BAJFINANCE.NS", "LICI.NS", "ASIANPAINT.NS", "MARUTI.NS",
@@ -81,10 +86,12 @@ class TradingConfig:
         "HINDALCO.NS", "INDUSINDBK.NS", "BRITANNIA.NS", "CIPLA.NS", "EICHERMOT.NS",
         "HEROMOTOCO.NS", "BPCL.NS", "DRREDDY.NS", "APOLLOHOSP.NS", "IOC.NS",
         "DIVISLAB.NS", "ADANIENT.NS", "BAJAJ-AUTO.NS", "TATACONSUM.NS", "SBILIFE.NS"
-    ]
+    ])
+    TRADING_UNIVERSE_FUTURES: List[str] = field(default_factory=lambda: ["NIFTY24FEBFUT", "BANKNIFTY24FEBFUT"])
+    TRADING_UNIVERSE_OPTIONS: List[str] = field(default_factory=lambda: ["NIFTY24FEB22500CE", "NIFTY24FEB22500PE"])
     
     # Feature Engineering
-    TECHNICAL_INDICATORS: List[str] = [
+    TECHNICAL_INDICATORS: List[str] = field(default_factory=lambda: [
         "sma_5", "sma_10", "sma_20", "sma_50", "sma_200",
         "ema_5", "ema_10", "ema_20", "ema_50", "ema_200", 
         "rsi_14", "rsi_21", "macd", "macd_signal", "macd_hist",
@@ -92,7 +99,7 @@ class TradingConfig:
         "atr_14", "cci_14", "williams_r", "stoch_k", "stoch_d",
         "adx_14", "di_plus", "di_minus", "obv", "cmf",
         "mfi_14", "tsi", "ultimate_oscillator", "kama", "ppo"
-    ]
+    ])
     
     # Monitoring
     ENABLE_PROMETHEUS: bool = os.getenv("ENABLE_PROMETHEUS", "true").lower() == "true"
@@ -132,7 +139,7 @@ class TradingConfig:
         issues = []
         
         # Check required API keys for live trading
-        if self.TRADING_MODE == "live" and not self.has_upstox_keys():
+        if self.ACTIVE_TRADING_MODE == "live" and not self.has_upstox_keys():
             issues.append("Upstox API keys required for live trading")
         
         # Check risk parameters

@@ -231,7 +231,7 @@ class StartupChecker:
             warnings.append("AI enhancement keys not configured (optional)")
         
         # Determine if this is a failure
-        if self.config.TRADING_MODE == "live" and not self.config.has_upstox_keys():
+        if self.config.ACTIVE_TRADING_MODE == "live" and not self.config.has_upstox_keys():
             return {
                 "passed": False,
                 "message": "Upstox API keys required for live trading mode"
