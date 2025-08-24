@@ -62,6 +62,7 @@ import streamlit as st
 import pandas as pd
 import time
 from datetime import datetime
+import plotly.graph_objects as go
 
 st.set_page_config(page_title="AI Trading System", layout="wide")
 
@@ -105,6 +106,23 @@ with col2:
     st.write("• Cash: ₹10,00,000")
     st.write("• Positions: 0")
     st.write("• Total Value: ₹10,00,000")
+
+st.header("💹 Live Market Chart")
+# Create a dummy chart
+chart_data = pd.DataFrame(
+    {
+        "time": pd.to_datetime(["2023-01-01 09:15", "2023-01-01 09:16", "2023-01-01 09:17", "2023-01-01 09:18"]),
+        "price": [100, 101, 100.5, 102]
+    }
+)
+fig = go.Figure(data=go.Scatter(x=chart_data["time"], y=chart_data["price"], mode='lines'))
+st.plotly_chart(fig, use_container_width=True)
+
+st.header("💡 Trading Strategies")
+st.write("**Momentum Strategy:** Buys assets that have shown an upward trend in price over a recent period.")
+st.write("**Mean Reversion Strategy:** Assumes that asset prices will tend to revert to their historical average.")
+st.write("**Arbitrage Strategy:** Exploits price differences of the same asset on different markets.")
+
 
 st.header("📋 Recent Activity")
 st.write("No recent activity to display.")

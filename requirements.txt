@@ -35,8 +35,11 @@ structlog==23.2.0
 
 # Web Dashboard
 streamlit==1.28.2
-plotly==5.17.0
+plotly==5.18.0
 dash==2.16.1
+
+# Realm Integration
+realm-ai==0.1.0
 
 # API Integration
 upstox-python-sdk==1.0.0

@@ -24,6 +24,7 @@ class TradingConfig:
     
     # AI Enhancement (Optional)
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
+    GEMINI_RATE_LIMIT: int = int(os.getenv("GEMINI_RATE_LIMIT", "60")) # Requests per minute
     AZURE_OPENAI_KEY: str = os.getenv("AZURE_OPENAI_KEY", "")
     AZURE_OPENAI_ENDPOINT: str = os.getenv("AZURE_OPENAI_ENDPOINT", "")
     
