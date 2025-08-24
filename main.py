@@ -74,7 +74,7 @@ async def main():
             print("✅ AI Trading System started successfully!")
             print(f"🌐 Dashboard: http://localhost:8501")
             print(f"📊 API: http://localhost:8000")
-            print(f"📈 Trading Mode: {config.TRADING_MODE}")
+            print(f"📈 Trading Mode: {config.ACTIVE_TRADING_MODE}")
             print("=" * 50)
             
             # Keep system running

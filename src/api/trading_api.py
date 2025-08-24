@@ -48,7 +48,7 @@ class TradingAPI:
                 return {
                     "status": "running",
                     "timestamp": datetime.utcnow(),
-                    "trading_mode": self.config.TRADING_MODE,
+                    "trading_mode": self.config.ACTIVE_TRADING_MODE,
                     "performance": self.performance_monitor.get_metrics(),
                     "risk_stats": self.risk_manager.get_risk_statistics(),
                     "supervisor_stats": self.supervisor_agent.get_statistics()

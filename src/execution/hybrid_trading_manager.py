@@ -46,7 +46,7 @@ class HybridTradingManager:
         
         # Hybrid mode settings
         self.hybrid_mode_enabled = False
-        self.live_trading_enabled = config.TRADING_MODE == "live"
+        self.live_trading_enabled = config.ACTIVE_TRADING_MODE == "live"
         self.paper_tracking_enabled = True
         
         # Performance tracking
@@ -73,7 +73,7 @@ class HybridTradingManager:
             # Initialize live engine if live trading enabled
             if self.live_trading_enabled and self.config.has_upstox_keys():
                 live_config = self.config
-                live_config.TRADING_MODE = "live"
+                live_config.ACTIVE_TRADING_MODE = "live"
                 self.live_engine = ExecutionEngine(live_config, self.database_manager, self.risk_manager)
                 await self.live_engine.initialize()
                 await self.live_engine._initialize_upstox_client()

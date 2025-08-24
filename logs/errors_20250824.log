@@ -1,2 +1,17 @@
 2025-08-24 12:17:21 | __main__ | ERROR | Startup checks failed. Please check configuration.
 2025-08-24 12:18:20 | __main__ | ERROR | Startup checks failed. Please check configuration.
+2025-08-24 12:18:53 | src.core.system_manager | ERROR | Core component initialization failed: 'TradingConfig' object has no attribute 'TRADING_MODE'
+2025-08-24 12:21:02 | yfinance | ERROR | $HDFC.NS: possibly delisted; no price data found  (period=2d) (Yahoo error = "No data found, symbol may be delisted")
+2025-08-24 12:21:47 | src.ml.automated_trainer | ERROR | No historical data downloaded
+2025-08-24 12:21:48 | src.dashboard.dashboard_manager | ERROR | Dashboard startup failed: 'charmap' codec can't encode character '\U0001f916' in position 207: character maps to <undefined>
+2025-08-24 12:21:53 | yfinance | ERROR | $HDFC.NS: possibly delisted; no price data found  (period=2d) (Yahoo error = "No data found, symbol may be delisted")
+2025-08-24 12:22:26 | yfinance | ERROR | $HDFC.NS: possibly delisted; no price data found  (period=2d) (Yahoo error = "No data found, symbol may be delisted")
+2025-08-24 12:23:13 | yfinance | ERROR | $HDFC.NS: possibly delisted; no price data found  (period=2d) (Yahoo error = "No data found, symbol may be delisted")
+2025-08-24 12:24:03 | yfinance | ERROR | $HDFC.NS: possibly delisted; no price data found  (period=2d) (Yahoo error = "No data found, symbol may be delisted")
+2025-08-24 12:24:48 | yfinance | ERROR | $HDFC.NS: possibly delisted; no price data found  (period=2d) (Yahoo error = "No data found, symbol may be delisted")
+2025-08-24 12:25:41 | yfinance | ERROR | $HDFC.NS: possibly delisted; no price data found  (period=2d) (Yahoo error = "No data found, symbol may be delisted")
+2025-08-24 12:26:19 | yfinance | ERROR | $HDFC.NS: possibly delisted; no price data found  (period=2d) (Yahoo error = "No data found, symbol may be delisted")
+2025-08-24 12:26:53 | yfinance | ERROR | $HDFC.NS: possibly delisted; no price data found  (period=2d) (Yahoo error = "No data found, symbol may be delisted")
+2025-08-24 12:27:33 | yfinance | ERROR | $HDFC.NS: possibly delisted; no price data found  (period=2d) (Yahoo error = "No data found, symbol may be delisted")
+2025-08-24 12:39:16 | src.dashboard.dashboard_manager | ERROR | Dashboard startup failed: 'charmap' codec can't encode character '\U0001f916' in position 207: character maps to <undefined>
+2025-08-24 12:40:31 | src.dashboard.dashboard_manager | ERROR | Dashboard startup failed: 'charmap' codec can't encode character '\U0001f916' in position 207: character maps to <undefined>

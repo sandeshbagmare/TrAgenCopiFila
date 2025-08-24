@@ -40,7 +40,7 @@ class ExecutionEngine:
         
     async def initialize(self):
         """Initialize execution engine."""
-        self.logger.info(f"✅ Execution Engine initialized (mode: {self.config.TRADING_MODE})")
+        self.logger.info(f"Execution Engine initialized (mode: {self.config.ACTIVE_TRADING_MODE})")
     
     async def execute_trade(self, trade_proposal: TradeProposal) -> ExecutionResult:
         """Execute a trade after risk approval."""
@@ -56,14 +56,14 @@ class ExecutionEngine:
                 )
             
             # Execute based on trading mode
-            if self.config.TRADING_MODE == "paper":
+            if self.config.ACTIVE_TRADING_MODE == "paper":
                 result = await self._execute_paper_trade(trade_proposal)
-            elif self.config.TRADING_MODE == "live":
+            elif self.config.ACTIVE_TRADING_MODE == "live":
                 result = await self._execute_live_trade(trade_proposal)
             else:
                 return ExecutionResult(
                     success=False,
-                    message=f"Unknown trading mode: {self.config.TRADING_MODE}",
+                    message=f"Unknown trading mode: {self.config.ACTIVE_TRADING_MODE}",
                     timestamp=datetime.utcnow()
                 )
             
@@ -224,7 +224,7 @@ class ExecutionEngine:
     
     def get_portfolio_status(self) -> Dict[str, Any]:
         """Get current portfolio status."""
-        if self.config.TRADING_MODE == "paper":
+        if self.config.ACTIVE_TRADING_MODE == "paper":
             return {
                 'mode': 'paper',
                 'cash': self.paper_portfolio['cash'],
@@ -331,7 +331,7 @@ class ExecutionEngine:
             return False
         
         # Additional safety checks
-        if self.config.TRADING_MODE != "live":
+        if self.config.ACTIVE_TRADING_MODE != "live":
             self.logger.warning("Trading mode is not set to 'live' in configuration")
             return False
         
